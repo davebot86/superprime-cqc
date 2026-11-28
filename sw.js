@@ -1,5 +1,5 @@
-const C='sp-cqc-v4.10.0';
-const FILES=['./','index.html','manifest.webmanifest','jspdf.umd.min.js','jszip.min.js','icon-180.png','icon-192.png','icon-512.png','hero.jpg','slats.jpg','marble.jpg','onyx.jpg'];
+const C='sp-cqc-v4.11.0';
+const FILES=['./','index.html','manifest.webmanifest','jspdf.umd.min.js','jszip.min.js','icon-180.png','icon-192.png','icon-512.png','hero.jpg','slats.jpg','marble.jpg','onyx.jpg','logos/ajk.webp','logos/alpine.webp','logos/argus.webp','logos/atlantic.webp','logos/borough.webp','logos/briggs.webp','logos/clm.webp','logos/cmf.webp','logos/edm.webp','logos/eesmith.webp','logos/emtec.webp','logos/frixos.webp','logos/integrity.webp','logos/lmg.webp','logos/maylim.webp','logos/measom.webp','logos/mitsubishi.webp','logos/neuman.webp','logos/pbs.webp','logos/permasteelisa.webp','logos/phf.webp','logos/pica.webp','logos/prater.webp','logos/progressive.webp','logos/ruddy.webp','logos/stonebathwear.webp','logos/stortford.webp','logos/swift.webp','logos/szerelmey.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='sp-plans').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
